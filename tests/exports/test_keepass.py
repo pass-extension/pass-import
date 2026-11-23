@@ -150,3 +150,18 @@ class TestImportKeepassReference(tests.Test):
             keepass.parse()
         self.assertEqual([entry['title'] for entry in keepass.data],
                          ['entry'])
+
+    @patch("getpass.getpass")
+    def test_keepass_title_slash(self, pw):
+        """Testing: keepass title containing a slash."""
+        from pykeepass import PyKeePass
+        pw.return_value = self.masterpassword
+        kdbx = PyKeePass(self.prefix, password=self.masterpassword)
+        group = kdbx.find_groups(name='Social', first=True)
+        kdbx.add_entry(group, 'https://news.ycombinator.com', 'login', 'pw')
+        kdbx.save()
+        with Keepass(self.prefix) as keepass:
+            keepass.parse()
+        data = {entry['title']: entry for entry in keepass.data}
+        self.assertEqual(data['https://news.ycombinator.com']['group'],
+                         'Social')
