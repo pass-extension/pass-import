@@ -126,6 +126,8 @@ class PasswordStore(CLI, Formatter):
                 entry['otpauth'] = line
             elif 'comments' in entry:
                 entry['comments'] += '\n' + line
+            elif line:
+                entry['comments'] = line
         return entry
 
     def parse(self):

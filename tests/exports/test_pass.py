@@ -189,6 +189,19 @@ class TestExportPassShow(TestPass):
         self.assertEqual(self.store.show(path), entry)
 
 
+class TestExportPassFreeText(TestPass):
+    """Test pass entries with free text."""
+
+    def test_pass_show_free_text(self):
+        """Testing: free text after the password is kept as comments."""
+        self._init_pass()
+        self.store._command(['insert', '-m', 'test'],
+                            'pw\nsome note\nlogin: me\nmore note\n')
+        entry = {'group': '', 'title': 'test', 'password': 'pw',
+                 'comments': 'some note\nmore note', 'login': 'me'}
+        self.assertEqual(self.store.show('test'), entry)
+
+
 class TestExportPassBinary(TestPass):
     """Test pass with binary files."""
 
