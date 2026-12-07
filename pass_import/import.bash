@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 cmd_import() {
-	local run=(python3 -m pass_import)
+	local run=(python3 -P -m pass_import)
 	# pimport works when pass-import lives in its own venv (pipx, uv tool)
 	command -v pimport &>/dev/null && run=(pimport)
 	export PASSWORD_STORE_DIR=$PREFIX GIT_DIR PASSWORD_STORE_GPG_OPTS
