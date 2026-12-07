@@ -2,6 +2,8 @@
 # Copyright (C) 2017-2024 Alexandre PUJOL <alexandre@pujol.io>.
 #
 
+import os
+
 import tests
 from pass_import.core import Cap
 from pass_import.errors import PMError
@@ -172,3 +174,16 @@ class TestExportCSVInsert(tests.Test):
         settings = {'action': Cap.EXPORT, 'force': True}
         with GenericCSV(self.prefix, settings):
             pass
+
+    def test_csv_open_private(self):
+        """Testing: csv export is private and does not follow symlinks."""
+        settings = {'action': Cap.EXPORT}
+        with GenericCSV(self.prefix, settings):
+            pass
+        self.assertEqual(os.stat(self.prefix).st_mode & 0o777, 0o600)
+        os.remove(self.prefix)
+        os.symlink(self.prefix + '.target', self.prefix)
+        with self.assertRaises(PMError):
+            with GenericCSV(self.prefix, settings):
+                pass
+        self.assertFalse(os.path.exists(self.prefix + '.target'))

@@ -98,13 +98,15 @@ class GenericCSV(CSV, PasswordExporter):
         if self.action is Cap.IMPORT:
             super().open()
         else:
-            if os.path.isfile(self.prefix):
-                if self.force:
-                    self.file = open(self.prefix, 'w', encoding=self.encoding)
-                else:
-                    raise PMError(f"{self.prefix} is already a file.")
-            else:
-                self.file = open(self.prefix, 'w', encoding=self.encoding)
+            if os.path.isfile(self.prefix) and not self.force:
+                raise PMError(f"{self.prefix} is already a file.")
+            # The export holds every secret: private and no symlink.
+            flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW
+            try:
+                fd = os.open(self.prefix, flags, 0o600)
+            except OSError as error:
+                raise PMError(f"{self.prefix}: {error.strerror}") from error
+            self.file = open(fd, 'w', encoding=self.encoding)
 
 
 register_managers(GenericCSV)
