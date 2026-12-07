@@ -182,6 +182,7 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
             if pkentry is not None:
                 raise PMError(f"An entry already exists for {path}.")
 
+        icon = str(entry.pop('icon', ''))
         kpentry = self.keepass.add_entry(
             destination_group=kpgroup,
             title=title,
@@ -191,7 +192,7 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
             notes=entry.pop('comments', None),
             tags=entry.pop('tags', None),
             expiry_time=entry.pop('expiry_time', None),
-            icon=entry.pop('icon', None),
+            icon=icon if icon.isdigit() else None,  # KeePass icon ID
             force_creation=True)
 
         for key, value in entry.items():

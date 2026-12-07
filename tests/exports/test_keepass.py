@@ -100,6 +100,17 @@ class TestExportKeepassInsert(tests.Test):
         self.assertEqual(keepass.data[0]['data'], ref['data'])
 
     @patch("getpass.getpass")
+    def test_keepass_insert_icon(self, pw):
+        """Testing: keepass insert a non numeric icon (#159)."""
+        pw.return_value = self.masterpassword
+        self._init_keepass()
+        with Keepass(self.prefix) as keepass:
+            keepass.insert({'path': 'a', 'icon': 'none'})
+            keepass.insert({'path': 'b', 'icon': '12'})
+            self.assertIsNone(keepass.keepass.entries[0].icon)
+            self.assertEqual(keepass.keepass.entries[1].icon, '12')
+
+    @patch("getpass.getpass")
     def test_keepass_insert_exists(self, pw):
         """Testing: keepass insert an existing entry without force."""
         pw.return_value = self.masterpassword
