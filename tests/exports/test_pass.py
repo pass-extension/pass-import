@@ -214,3 +214,20 @@ class TestExportPassTrust(TestPass):
         with patch.object(PasswordStore, '_call',
                           return_value=(0, out, '')):
             self.assertFalse(self.store.isvalid())
+
+    def test_pass_revoked_key_after_trusted(self):
+        """Testing: a revoked key listed after a trusted one (#35)."""
+        self._init_pass()
+        out = ('pub:u:255:22:CC9DB947CF90C77B:0:::::::\n'
+               'pub:r:255:22:0000000000000000:0:::::::\n')
+        with patch.object(PasswordStore, '_call',
+                          return_value=(0, out, '')):
+            self.assertTrue(self.store.isvalid())
+
+    def test_pass_gpgid_comments(self):
+        """Testing: .gpg-id with comments, blank lines, no final newline."""
+        self.gpgids = ['# comment', '',
+                       'D4C78DB7920E1E27F5416B81CC9DB947CF90C77B  # alice',
+                       '   ', '62EBE74BE834C2EC71E6414595C4B715EB7D54A8']
+        self._init_pass()
+        self.assertTrue(self.store.isvalid())

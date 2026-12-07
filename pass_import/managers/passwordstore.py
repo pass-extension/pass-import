@@ -223,9 +223,9 @@ class PasswordStore(CLI, Formatter):
         """
         trusted = ['m', 'f', 'u', 'w', 's']
         with open(os.path.join(self.prefix, '.gpg-id'), 'r') as file:
-            gpgids = file.read().split('\n')
-            if gpgids[len(gpgids) - 1] == '':
-                gpgids.pop()
+            # Like pass: strip comments and skip blank lines.
+            gpgids = [line.split('#', 1)[0].strip() for line in file]
+            gpgids = [gpgid for gpgid in gpgids if gpgid]
 
         cmd = [
             self._gpgbinary,
@@ -238,11 +238,11 @@ class PasswordStore(CLI, Formatter):
             res, out, _ = self._call(cmd + [gpgid])
             if res:
                 return False
-            for line in out.split('\n'):
-                record = line.split(':')
-                if record[0] == 'pub':
-                    trust = record[1]
-            if trust not in trusted:
+            # A gpgid can match several keys (e.g. a revoked one): it is
+            # usable if any of them is trusted.
+            records = [line.split(':') for line in out.split('\n')]
+            if not any(record[0] == 'pub' and record[1] in trusted
+                       for record in records):
                 return False
 
         cmd = [
