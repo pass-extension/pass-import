@@ -109,7 +109,8 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
                 f'secret={seed}&issuer={issuer}&digits={digits}&period=30')
 
     def _subref(self, value):
-        while True:
+        # Bounded: references can be cyclic.
+        for _ in range(10):
             match = self.reference.search(value)
             if match is None:
                 break

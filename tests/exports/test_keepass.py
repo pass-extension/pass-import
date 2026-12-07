@@ -164,6 +164,16 @@ class TestImportKeepassReference(tests.Test):
         self.assertEqual(entry['comments'], 'ab')
 
     @patch("getpass.getpass")
+    def test_keepass_subref_loop(self, pw):
+        """Testing: keepass self referencing field."""
+        pw.return_value = self.masterpassword
+        with Keepass(self.prefix) as keepass:
+            loop = keepass.keepass.add_entry(
+                keepass.keepass.root_group, 'loop', 'bob', 'x')
+            loop.password = f'{{REF:P@I:{loop.uuid.hex.upper()}}}'
+            keepass._subref(loop.password)
+
+    @patch("getpass.getpass")
     def test_keepass_root(self, pw):
         """Testing: keepass import with a root."""
         pw.return_value = self.masterpassword
