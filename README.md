@@ -2,8 +2,7 @@
 
 # pass import
 
-[![][workflow]][action] [![][gitlab]][gitlab-link] [![][coverage]][coverage-link] [![][quality]][quality-link] [![
-][release]][release-link]
+[![][workflow]][action] [![][gitlab]][gitlab-link] [![][coverage]][coverage-link] [![][release]][release-link]
 
 **A [pass] extension for importing data from most existing password managers**
 
