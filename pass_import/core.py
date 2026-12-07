@@ -116,7 +116,7 @@ class Asset(ABC):
         if not self.isvalid():
             raise PMError(
                 "invalid credentials, password encryption/decryption aborted. "
-                "See https://github.com/roddhjav/pass-import#gpg-keyring")
+                "See https://github.com/pass-extension/pass-import#gpg-keyring")
 
         self.open()
         return self

@@ -16,7 +16,7 @@ __all__ = [
 __title__ = 'pass-import'
 __summary__ = ('A pass extension for importing data from most of '
                'the existing password manager.')
-__uri__ = 'https://github.com/roddhjav/pass-import'
+__uri__ = 'https://github.com/pass-extension/pass-import'
 
 __version__ = '3.5'
 

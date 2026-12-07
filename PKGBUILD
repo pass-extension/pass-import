@@ -8,7 +8,7 @@ pkgver=3.5
 pkgrel=1
 pkgdesc='A pass extension for importing data from most existing password managers.'
 arch=('any')
-url='https://github.com/roddhjav/pass-import'
+url='https://github.com/pass-extension/pass-import'
 license=('GPL-3.0-or-later')
 depends=(
   'pass'

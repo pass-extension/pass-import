@@ -685,14 +685,14 @@ pip install pass-import
 
 **From git**
 ```sh
-git clone https://github.com/roddhjav/pass-import/
+git clone https://github.com/pass-extension/pass-import/
 cd pass-import
 python3 setup.py install
 ```
 
 **Stable version**
 ```sh
-wget https://github.com/roddhjav/pass-import/releases/download/v3.5/pass-import-3.5.tar.gz
+wget https://github.com/pass-extension/pass-import/releases/download/v3.5/pass-import-3.5.tar.gz
 tar xzf pass-import-3.5.tar.gz
 cd pass-import-3.5
 python3 setup.py install
@@ -701,7 +701,7 @@ python3 setup.py install
 [Releases][releases] and commits are signed using [`06A26D531D56C42D66805049C5469996F0DF68EC`][keys].
 You should check the key's fingerprint and verify the signature:
 ```sh
-wget https://github.com/roddhjav/pass-import/releases/download/v3.5/pass-import-3.5.tar.gz.asc
+wget https://github.com/pass-extension/pass-import/releases/download/v3.5/pass-import-3.5.tar.gz.asc
 gpg --recv-keys 06A26D531D56C42D66805049C5469996F0DF68EC
 gpg --verify pass-import-3.5.tar.gz.asc
 ```
@@ -767,17 +767,15 @@ with LastpassCSV('lastpass-export.csv') as importer:
 Feedback, contributors, pull requests are all very welcome. Please read the [`CONTRIBUTING.rst`](CONTRIBUTING.rst) file for more details on the contribution  process.
 
 
-[github-link]: https://github.com/roddhjav/pass-import
-[workflow]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Froddhjav%2Fpass-import%2Fbadge&style=flat-square
-[action]: https://actions-badge.atrox.dev/roddhjav/pass-import/goto
-[gitlab]: https://gitlab.com/roddhjav/pass-import/badges/master/pipeline.svg?style=flat-square
-[gitlab-link]: https://gitlab.com/roddhjav/pass-import/pipelines
-[coverage]: https://gitlab.com/roddhjav/pass-import/badges/master/coverage.svg?style=flat-square
-[coverage-link]: https://roddhjav.gitlab.io/pass-import/
-[quality]: https://img.shields.io/codacy/grade/783d8cf291434d2b8f1c063b51cfebbb/master.svg?style=flat-square
-[quality-link]: https://www.codacy.com/app/roddhjav/pass-import
-[release]: https://img.shields.io/github/release/roddhjav/pass-import.svg?maxAge=600&style=flat-square
-[release-link]: https://github.com/roddhjav/pass-import/releases/latest
+[github-link]: https://github.com/pass-extension/pass-import
+[workflow]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Fpass-extension%2Fpass-import%2Fbadge%3Fref%3Dmain&style=flat-square
+[action]: https://actions-badge.atrox.dev/pass-extension/pass-import/goto?ref=main
+[gitlab]: https://gitlab.com/pass-extension/pass-import/badges/main/pipeline.svg?style=flat-square
+[gitlab-link]: https://gitlab.com/pass-extension/pass-import/pipelines
+[coverage]: https://gitlab.com/pass-extension/pass-import/badges/main/coverage.svg?style=flat-square
+[coverage-link]: https://pass-extension.gitlab.io/pass-import/
+[release]: https://img.shields.io/github/release/pass-extension/pass-import.svg?maxAge=600&style=flat-square
+[release-link]: https://github.com/pass-extension/pass-import/releases/latest
 [repology-link]: https://repology.org/project/pass-import/versions
 
 [pass]: https://www.passwordstore.org/
@@ -785,11 +783,11 @@ Feedback, contributors, pull requests are all very welcome. Please read the [`CO
 [keys]: https://pujol.io/keys
 [repo]: https://pkg.pujol.io
 [aur]: https://aur.archlinux.org/packages/pass-import
-[releases]: https://github.com/roddhjav/pass-import/releases
+[releases]: https://github.com/pass-extension/pass-import/releases
 [keybase]: https://keybase.io/roddhjav
-[update]: https://github.com/roddhjav/pass-update
+[update]: https://github.com/pass-extension/pass-update
 [browserpass]: https://github.com/browserpass/browserpass-extension
-[pass-otp]: https://github.com/tadfisher/pass-otp
+[pass-otp]: https://github.com/pass-extension/pass-otp
 [apparmor.d]: https://github.com/roddhjav/apparmor.d
 
 [lpass]: https://github.com/lastpass/lastpass-cli

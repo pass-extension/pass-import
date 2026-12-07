@@ -65,12 +65,12 @@ all = [
 dev = ["pytest", "pytest-xdist", "pytest-cov", "ruff", "bandit"]
 
 [project.urls]
-Homepage = "https://github.com/roddhjav/pass-import"
-Documentation = "https://github.com/roddhjav/pass-import"
-Repository = "https://github.com/roddhjav/pass-import"
-Source = "https://github.com/roddhjav/pass-import"
-Issues = "https://github.com/roddhjav/pass-import/issues"
-Changelog = "https://github.com/roddhjav/pass-import/blob/master/CHANGELOG.md"
+Homepage = "https://github.com/pass-extension/pass-import"
+Documentation = "https://github.com/pass-extension/pass-import"
+Repository = "https://github.com/pass-extension/pass-import"
+Source = "https://github.com/pass-extension/pass-import"
+Issues = "https://github.com/pass-extension/pass-import/issues"
+Changelog = "https://github.com/pass-extension/pass-import/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 zip-safe = true

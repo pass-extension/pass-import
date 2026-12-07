@@ -11,9 +11,9 @@ Build-Depends:
  python3-yaml,
  python3-requests,
  pass (>= 1.7.0),
-Homepage: https://github.com/roddhjav/pass-import
-Vcs-Browser: https://github.com/roddhjav/pass-import
-Vcs-Git: https://github.com/roddhjav/pass-import.git
+Homepage: https://github.com/pass-extension/pass-import
+Vcs-Browser: https://github.com/pass-extension/pass-import
+Vcs-Git: https://github.com/pass-extension/pass-import.git
 Standards-Version: 4.6.0.1
 Rules-Requires-Root: no
 Testsuite: autopkgtest-pkg-python

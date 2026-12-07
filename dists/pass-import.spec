@@ -9,7 +9,7 @@ Version:        3.5
 Release:        1%{?dist}
 Summary:        A pass extension for importing data from most existing password managers
 License:        GPL-3.0-or-later
-URL:            https://github.com/roddhjav/pass-import
+URL:            https://github.com/pass-extension/pass-import
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 
