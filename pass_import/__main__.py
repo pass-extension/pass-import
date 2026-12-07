@@ -486,6 +486,12 @@ def pass_filter(conf, entry):
                  f"{e.args[0]}")
 
 
+def _path(entry):
+    """Entry path, exporters like CSV replace it by group and title."""
+    return entry.get('path') or os.path.join(entry.get('group', ''),
+                                             entry.get('title', ''))
+
+
 def report(conf, paths_imported, paths_exported, audit):
     """Print final success report."""
     if conf['dry_run']:
@@ -516,10 +522,10 @@ def report(conf, paths_imported, paths_exported, audit):
                      f"weak. {zxcvbn_parse(details)}")
     for entry in audit['duplicated']:
         conf.warning(f"Duplicated passwords detected: "
-                     f"{', '.join([item['path'] for item in entry])}")
+                     f"{', '.join([_path(item) for item in entry])}")
     for entry in audit.get('skipped', []):
         conf.warning(f"Password too long for strength estimation (>72 chars),"
-                     f" skipped: {entry.get('path', entry.get('title', ''))}")
+                     f" skipped: {_path(entry)}")
 
     for paths, header in [
         (paths_imported, "Passwords imported"),

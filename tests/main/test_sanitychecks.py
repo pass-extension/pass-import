@@ -17,6 +17,15 @@ class TestMainSanityChecks(tests.Test):
         """Ensure we run pimport, not 'pass import'."""
         os.environ['_PASSWORD_STORE_EXTENSION'] = ''  # nosec
 
+    def test_main_audit_csv(self):
+        """Testing: audit report of a CSV export (#229)."""
+        self._tmpdir()
+        cmd = ['csv', tests.db + 'audit.yml', '-o',
+               os.path.join(self.prefix, 'audit.csv')]
+        with tests.captured() as (out, _):
+            self.main(cmd)
+        self.assertIn('Duplicated passwords detected: ', out.getvalue())
+
     def test_main_help(self):
         """Testing: pimport --help."""
         cmd = ['--help']
