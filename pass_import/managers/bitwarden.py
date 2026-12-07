@@ -99,7 +99,7 @@ class BitwardenJSON(JSON):
             if 'folder' in self.key_group_id:
                 entry['group'] = item.get(self.key_group_id, '')
             else:
-                entry['group'] = item.get(self.key_group_id, [''])[0]
+                entry['group'] = (item.get(self.key_group_id) or [''])[0]
             logins = item.get('login', {})
             item.update(logins)
             for key, value in item.items():
