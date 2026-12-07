@@ -36,7 +36,7 @@ import pass_import
 import pass_import.__main__
 
 tmp = '/tmp/tests/pass-import/'  # nosec
-tests = os.path.abspath('tests')
+tests = os.path.dirname(os.path.abspath(__file__))
 assets = os.path.join(tests, 'assets') + os.sep
 formats = os.path.join(assets, 'format') + os.sep
 db = os.path.join(assets, 'db') + os.sep
@@ -202,7 +202,7 @@ class Test(unittest.TestCase):
         # GPG keyring & pass settings
         os.environ.pop('GPG_AGENT_INFO', None)
         os.environ.pop('PASSWORD_STORE_SIGNING_KEY', None)
-        os.environ['GNUPGHOME'] = os.path.join(os.getcwd(), assets + 'gnupg')
+        os.environ['GNUPGHOME'] = assets + 'gnupg'
 
     # Main related method
 
