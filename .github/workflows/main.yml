@@ -4,7 +4,7 @@ on: [push, pull_request, workflow_dispatch]
 
 jobs:
   lint:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     continue-on-error: true
     steps:
 
@@ -20,9 +20,8 @@ jobs:
         run: just lint
 
   tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     strategy:
-      fail-fast: false
       matrix:
         python: ['3.14']
     steps:
@@ -46,5 +45,5 @@ jobs:
           mkdir -p ~/.local/share/keyrings/
           cp tests/assets/db/gnome-keyring.keyring ~/.local/share/keyrings/pass-import.keyring
 
-      - name: Run the tests 
+      - name: Run the tests
         run: dbus-run-session -- just tests
