@@ -3,7 +3,6 @@
 #
 
 import os
-import re
 from collections import defaultdict
 
 # Cleaning variables.
@@ -123,23 +122,14 @@ def duplicate(data: list[dict[str, str]]):
     """Add number to the remaining duplicated path."""
     seen = set()
     for entry in data:
-        idx_added = False
         path = entry.get('path', '')
         if path in seen:
             idx = 1
-            while path in seen:
-                if not idx_added:
-                    path += SEPARATOR + str(idx)
-                    idx_added = True
-                else:
-                    path = re.sub(rf'^(.*){SEPARATOR}{idx}$',
-                                  rf'\1{SEPARATOR}{idx + 1}',
-                                  path)
-                    idx += 1
-            seen.add(path)
+            while f'{path}{SEPARATOR}{idx}' in seen:
+                idx += 1
+            path = f'{path}{SEPARATOR}{idx}'
             entry['path'] = path
-        else:
-            seen.add(path)
+        seen.add(path)
 
 
 def otp(data: list[dict[str, str]]):

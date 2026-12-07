@@ -140,6 +140,15 @@ class TestStatic(tests.Test):
         pass_import.clean.duplicate(data)
         self.assertEqual(data, data_expected)
 
+    def test_duplicate_separator(self):
+        """Testing: clean.duplicate with regex characters and newlines."""
+        for sep in ['||', '(', '$', '+']:
+            pass_import.clean.SEPARATOR = sep
+            data = [{'path': 'a\nb'} for _ in range(30)]
+            pass_import.clean.duplicate(data)
+            self.assertEqual(data[29]['path'], f'a\nb{sep}29')
+        pass_import.clean.SEPARATOR = '-'
+
 
 class TestClean(tests.Test):
     """Base class for entry cleaning tests."""
