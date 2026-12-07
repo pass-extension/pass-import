@@ -48,7 +48,8 @@ def group(string: str) -> str:
     characters = dict(zip(INVALIDS, [SEPARATOR] * len(INVALIDS)))
     characters['/'] = os.sep
     characters['\\'] = os.sep
-    return replaces(characters, string)
+    # An absolute group would escape the destination folder.
+    return replaces(characters, string).lstrip(os.sep)
 
 
 def cpath(entry: dict[str, str], path: str, cmdclean: bool, conv: bool) -> str:

@@ -55,6 +55,12 @@ class TestStatic(tests.Test):
         string = pass_import.clean.group(string)
         self.assertEqual(string, string_expected)
 
+    def test_group_absolute(self):
+        """Testing: clean.group keeps an absolute group relative."""
+        for string in ['/etc/group', '\\etc\\group', '//etc/group']:
+            self.assertEqual(pass_import.clean.group(string),
+                             f'etc{os.sep}group')
+
     def test_protocol(self):
         """Testing: clean.protocol."""
         string = 'https://duckduckgo.comhttp://google.com'
