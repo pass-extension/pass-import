@@ -5,6 +5,8 @@
 import hashlib
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 try:
     from zxcvbn_rs_py import zxcvbn
@@ -20,18 +22,30 @@ class PwnedAPI:
 
     def __init__(self):
         self.headers = {
-            'user-agent': f"{pass_import.__title__}/{pass_import.__version__}"}
+            'user-agent': f"{pass_import.__title__}/{pass_import.__version__}",
+            'Add-Padding': 'true',
+        }
+        retry = Retry(total=5, backoff_factor=1,
+                      status_forcelist=[429, 500, 502, 503, 504])
+        self.session = requests.Session()
+        self.session.mount('https://', HTTPAdapter(max_retries=retry))
 
     def password_range(self, prefix: str) -> tuple[list[str], list[int]]:
-        """Query the haveibeenpwned api to retrieve the bucket ``prefix``."""
+        """Query the haveibeenpwned api to retrieve the bucket ``prefix``.
+
+        :raise requests.RequestException: If the API cannot be reached.
+        """
         url = f"https://api.pwnedpasswords.com/range/{prefix}"
-        res = requests.get(url, headers=self.headers, verify=True, timeout=5)
+        res = self.session.get(url, headers=self.headers, verify=True,
+                               timeout=10)
         res.raise_for_status()
 
         hashes = []
         counts = []
         for item in res.text.split('\r\n'):
             partialhash, count = item.split(':')
+            if count == '0':  # Padding entry
+                continue
             hashes.append(prefix + partialhash)
             counts.append(int(count))
         return (hashes, counts)
@@ -40,11 +54,14 @@ class PwnedAPI:
 class Audit:
     """Audit passwords for vulnerabilities.
 
-    Based on the PassAudit class from pass-audit.
-    See https://github.com/roddhjav/pass-audit for more information.
+    Also used by pass-audit, see https://github.com/pass-extension/pass-audit
 
     :param list[dict] data: The list of password entries to audit
         Each password entry is a dictionary.
+
+    The report lists ``(entry, count)`` for breached passwords,
+    ``(entry, details)`` for weak passwords, lists of entries sharing the
+    same password for duplicated passwords, and entries too long for zxcvbn.
 
     """
 
@@ -86,7 +103,7 @@ class Audit:
             if phash in buckets[prefix][0]:
                 index = buckets[prefix][0].index(phash)
                 count = buckets[prefix][1][index]
-                self.breached.append((entry.get('password', ''), count))
+                self.breached.append((entry, count))
 
     def zxcvbn(self):
         """Password strength estimation using zxcvbn, if installed."""
@@ -104,7 +121,7 @@ class Audit:
             results = zxcvbn(password, user_inputs=user_input)
             if int(results.score) <= 2:
                 feedback = results.feedback
-                self.weak.append((password, {
+                self.weak.append((entry, {
                     'score': int(results.score),
                     'guesses': results.guesses,
                     'warning': str(feedback.warning or '') if feedback else '',

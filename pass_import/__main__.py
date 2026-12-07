@@ -10,6 +10,8 @@ from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from importlib.resources import files
 from pathlib import Path
 
+from requests import RequestException
+
 from pass_import import Detecters, Managers, __version__
 from pass_import.auto import AutoDetect
 from pass_import.core import Cap
@@ -446,6 +448,9 @@ def pass_export(conf, cls_export, data):
     except PMError as error:
         conf.debug(traceback.format_exc())
         conf.die(error)
+    except RequestException as error:
+        conf.debug(traceback.format_exc())
+        conf.die(f"haveibeenpwned.com unreachable: {error}")
 
     return paths_imported, paths_exported, report
 
@@ -498,11 +503,12 @@ def report(conf, paths_imported, paths_exported, audit):
         conf.message("Imported data cleaned")
     if conf['all']:
         conf.message("All data imported")
-    for password, count in audit['breached']:
-        conf.warning(f"Password breached {count} time(s): {password}")
-    for password, details in audit['weak']:
-        conf.warning(f"Weak password detected: {password} might be weak."
-                     f" {zxcvbn_parse(details)}")
+    for entry, count in audit['breached']:
+        conf.warning(f"Password breached {count} time(s): "
+                     f"{entry['password']}")
+    for entry, details in audit['weak']:
+        conf.warning(f"Weak password detected: {entry['password']} might be "
+                     f"weak. {zxcvbn_parse(details)}")
     for entry in audit['duplicated']:
         conf.warning(f"Duplicated passwords detected: "
                      f"{', '.join([item['path'] for item in entry])}")

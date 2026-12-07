@@ -4,6 +4,8 @@
 
 from unittest import mock
 
+import requests
+
 import pass_import.audit
 import tests
 
@@ -25,7 +27,7 @@ class TestPwnedAPI(tests.Test):
     def setUp(self):
         self.api = pass_import.audit.PwnedAPI()
 
-    @mock.patch('requests.get', tests.mock_hibp)
+    @mock.patch('requests.Session.get', tests.mock_hibp)
     def test_password_range(self):
         """Testing: https://api.haveibeenpwned.com/range API."""
         prefix = '21BD1'
@@ -34,14 +36,21 @@ class TestPwnedAPI(tests.Test):
         self.assertIn(phash, hashes)
         self.assertTrue(counts[hashes.index(phash)] == 52579)
         self.assertTrue(len(hashes) == len(counts))
-        self.assertTrue(len(hashes) == 11)
+        self.assertTrue(len(hashes) == 11)  # Padding entry skipped
+
+    def test_password_range_request(self):
+        """Testing: the HIBP request headers are valid, padding enabled."""
+        url = 'https://api.pwnedpasswords.com/range/21BD1'
+        req = self.api.session.prepare_request(
+            requests.Request('GET', url, headers=self.api.headers))
+        self.assertEqual(req.headers['Add-Padding'], 'true')
 
 
 class TestAudit(tests.Test):
     """Test the Audit class."""
     passwords_nb = 7
 
-    @mock.patch('requests.get', tests.mock_hibp)
+    @mock.patch('requests.Session.get', tests.mock_hibp)
     def test_password_notpwned(self):
         """Testing: audit for password not breached with K-anonymity."""
         data = getpath('Password/notpwned')
@@ -49,7 +58,7 @@ class TestAudit(tests.Test):
         audit.password()
         self.assertTrue(len(audit.breached) == 0)
 
-    @mock.patch('requests.get', tests.mock_hibp)
+    @mock.patch('requests.Session.get', tests.mock_hibp)
     def test_password_pwned(self):
         """Testing: pass audit for password breached with K-anonymity."""
         ref_counts = [52579, 3, 120, 1386, 3730471, 123422, 411]
@@ -57,8 +66,8 @@ class TestAudit(tests.Test):
         audit = pass_import.audit.Audit(data)
         audit.password()
         self.assertTrue(len(audit.breached) == self.passwords_nb)
-        for idx, (password, count) in enumerate(audit.breached):
-            self.assertTrue(data[idx]['password'] == password)
+        for idx, (entry, count) in enumerate(audit.breached):
+            self.assertTrue(data[idx] is entry)
             self.assertTrue(ref_counts[idx] == count)
 
     @tests.skipIfNoModule('zxcvbn_rs_py')

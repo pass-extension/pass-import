@@ -5,6 +5,8 @@
 import os
 from unittest import mock
 
+import requests
+
 import tests
 
 
@@ -136,11 +138,18 @@ class TestMainPass(tests.Test):
 
     # Test the audit feature.
 
-    @mock.patch('requests.get', tests.mock_hibp)
+    @mock.patch('requests.Session.get', tests.mock_hibp)
     def test_main_audit(self):
         """Testing: pass import db/audit.yml."""
         cmd = [tests.db + 'audit.yml', '--pwned']
         self.main(cmd)
+
+    @mock.patch('requests.Session.get',
+                side_effect=requests.ConnectionError('down'))
+    def test_main_audit_unreachable(self, _):
+        """Testing: haveibeenpwned.com unreachable, no traceback (#34)."""
+        cmd = [tests.db + 'audit.yml', '--pwned']
+        self.main(cmd, 1, 'haveibeenpwned.com unreachable: down')
 
     @tests.skipIfNoModule('zxcvbn_rs_py')
     def test_main_audit_long(self):
