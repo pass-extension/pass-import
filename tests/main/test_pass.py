@@ -151,6 +151,15 @@ class TestMainPass(tests.Test):
         cmd = [tests.db + 'audit.yml', '--pwned']
         self.main(cmd, 1, 'haveibeenpwned.com unreachable: down')
 
+    @mock.patch('pass_import.manager.Audit')
+    def test_main_no_audit(self, audit):
+        """Testing: --no-audit skips the audit, even with --pwned (#229)."""
+        cmd = [tests.db + 'audit.yml', '--pwned', '--no-audit']
+        with tests.captured() as (out, _):
+            self.main(cmd)
+        audit.assert_not_called()
+        self.assertNotIn('Duplicated passwords', out.getvalue())
+
     @tests.skipIfNoModule('zxcvbn_rs_py')
     def test_main_audit_long(self):
         """Testing: audit report of a password too long for zxcvbn."""

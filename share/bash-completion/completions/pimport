@@ -14,7 +14,7 @@ _pimport() {
 		safeincloud saferpass synology upm zoho)
 	# importers end
 	local args=(-r --root -p --path -k --key -a --all -f --force -c --clean
-		-C --convert --sep --del --cols --config --filter -l --list -h --help
+		-C --convert --no-audit --sep --del --cols --config --filter -l --list -h --help
 		-V --version -v --verbose -q --quiet)
 	local lastarg="${COMP_WORDS[$COMP_CWORD-1]}"
 	if [[ $COMP_CWORD -eq 1 ]]; then

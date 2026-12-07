@@ -96,6 +96,7 @@ _pimport_arguments () {
 		{-f,--force}'[overwrite existing path]' \
 		{-c,--clean}'[make the paths more command line friendly]' \
 		{-C,--convert}'[convert the invalid characters present in the paths]' \
+		--no-audit'[do not audit the passwords]' \
 		--sep'[provide a character of replacement for the path]:-' \
 		--del'[provide an alternative CSV delimiter character]:,' \
 		--cols'[csv expected columns to map columns to credential attributes. Only used for the generic csv importer.]' \

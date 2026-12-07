@@ -55,6 +55,10 @@ pass-import also provides a **pimport** script that allows importing passwords t
 
 : Convert the invalid characters present in the paths before import. Invalid characters for both Windows and Unix systems are supported. The default separator replaces the invalid characters: '-'
 
+`--no-audit`
+
+: Do not audit the passwords.
+
 `--sep=<char>`
 
 : Provide a character of replacement for the path separator. Default: '-'

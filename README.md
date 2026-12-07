@@ -426,9 +426,9 @@ pimport <new_pm> <former_pm> path/to/passwords --out path/to/destination/pm
 ### Help
 <!-- USAGE BEGIN -->
 ```
-usage: pass import [-r path] [-p path] [-k KEY] [-a] [-f] [-c] [-C] [-P] [-d]
-                   [--sep CHAR] [--del CHAR] [--cols COLS] [--filter FILTER]
-                   [--config CONFIG] [-l] [-h] [-V] [-v | -q]
+usage: pass import [-r path] [-p path] [-k KEY] [-a] [-f] [-c] [-C] [-P]
+                   [--no-audit] [-d] [--sep CHAR] [--del CHAR] [--cols COLS]
+                   [--filter FILTER] [--config CONFIG] [-l] [-h] [-V] [-v | -q]
                    [src ...]
 
   Import data from most of the password manager. Passwords are imported into
@@ -457,6 +457,7 @@ Common optional arguments:
   -c, --clean           Make the paths more command line friendly.
   -C, --convert         Convert invalid characters present in the paths.
   -P, --pwned           Check imported passwords against haveibeenpwned.com.
+  --no-audit            Do not audit the passwords.
   -d, --dry-run         Do not import passwords, only show what would be
                         imported.
 
