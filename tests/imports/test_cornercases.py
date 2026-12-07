@@ -93,6 +93,15 @@ class TestParseCornerCases(tests.Test):
         data = self._parse('BitwardenOrgJSON', content)
         self.assertEqual(data[0]['group'], '')
 
+    def test_bitwarden_uri_without_uri(self):
+        """Testing: Bitwarden login URI object without uri."""
+        content = (
+            '{"encrypted": false, "folders": [], "items": [{"id": "1",'
+            '"folderId": null, "type": 1, "name": "a", "favorite": false,'
+            '"login": {"uris": [{"match": null}, {"match": null}]}}]}')
+        data = self._parse('BitwardenJSON', content)
+        self.assertEqual(data[0]['url'], '')
+
     def test_html_not_html(self):
         """Testing: HTML detecter with a non HTML XML file."""
         pm = tests.managers.get('ClipperzHTML')

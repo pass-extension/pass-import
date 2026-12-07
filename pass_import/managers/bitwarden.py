@@ -116,12 +116,12 @@ class BitwardenJSON(JSON):
 
             urls = entry.get('url')
             if urls and isinstance(urls, list) and urls[0]:
-                entry['url'] = urls[0]['uri']
+                entry['url'] = urls[0].get('uri', '')
 
                 if len(urls) > 1:
                     index = 2
                     for url in urls[1:]:
-                        entry[f'url{index}'] = url['uri']
+                        entry[f'url{index}'] = url.get('uri', '')
                         index += 1
 
             self.data.append(entry)
