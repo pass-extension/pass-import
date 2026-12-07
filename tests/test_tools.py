@@ -116,6 +116,12 @@ class TestConfig(tests.Test):
             message,
             '\x1b[1m\x1b[95m  .  \x1b[0m\x1b[35mpass: \x1b[0mdebug message')
 
+        with tests.captured() as (out, err):
+            conf.debug('debug message')
+            message = out.getvalue().strip()
+        self.assertEqual(
+            message, '\x1b[1m\x1b[95m  .  \x1b[0m\x1b[35mdebug message\x1b[0m')
+
     def test_verbose_simple(self):
         """Testing: message verbose simple."""
         with tests.captured() as (out, err):

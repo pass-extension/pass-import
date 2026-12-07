@@ -87,6 +87,7 @@ class TestAudit(tests.Test):
     def test_zxcvbn_strong(self):
         """Testing: audit for strong password with zxcvbn."""
         data = getpath('Password/good')
+        data.append({'password': r'-5d}E\#p`mdox4fB,!~\|/r]0'})
         audit = pass_import.audit.Audit(data)
         audit.zxcvbn()
         self.assertTrue(len(audit.weak) == 0)
