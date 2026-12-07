@@ -222,6 +222,10 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
     def close(self):
         """Close the keepass repository, only save it when it was modified."""
         if self.modified:
+            # pykeepass does not update the optional KDBX 3 header hash.
+            headerhash = self.keepass.tree.find('Meta/HeaderHash')
+            if headerhash is not None:
+                headerhash.getparent().remove(headerhash)
             self.keepass.save()
 
     # Format recognition methods

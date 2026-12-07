@@ -111,6 +111,16 @@ class TestExportKeepassInsert(tests.Test):
             self.assertEqual(keepass.keepass.entries[1].icon, '12')
 
     @patch("getpass.getpass")
+    def test_keepass_headerhash(self, pw):
+        """Testing: no stale KDBX 3 header hash after a save."""
+        pw.return_value = self.masterpassword
+        self._init_keepass()
+        with Keepass(self.prefix) as keepass:
+            keepass.insert({'path': 'a'})
+        with Keepass(self.prefix) as keepass:
+            self.assertIsNone(keepass.keepass.tree.find('Meta/HeaderHash'))
+
+    @patch("getpass.getpass")
     def test_keepass_insert_exists(self, pw):
         """Testing: keepass insert an existing entry without force."""
         pw.return_value = self.masterpassword
