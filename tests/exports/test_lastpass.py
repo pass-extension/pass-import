@@ -48,6 +48,15 @@ class TestExportLastpass(tests.Test):
         self.assertEqual(uids, ref)
 
     @patch('pass_import.managers.LastpassCLI._command')
+    def test_lastpass_list_exact(self, command):
+        """Testing: lastpass list does not match by substring."""
+        command.return_value = tests.mocked('lastpass', 'list')
+        self.assertEqual(self.lpass.list('Social/twitter.com'), [])
+        self.assertEqual(self.lpass.list('/twitter.com'), [])
+        self.assertEqual(self.lpass.list('Import/Social/twitter.com'),
+                         ['8440852123732500555'])
+
+    @patch('pass_import.managers.LastpassCLI._command')
     def test_lastpass_show(self, command):
         """Testing: lastpass show."""
         command.side_effect = [

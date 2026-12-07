@@ -74,7 +74,7 @@ class LastpassCLI(CLI):
 
         """
         uids = []
-        path = path.replace(self.sep, os.sep)
+        path = path.replace(self.sep, os.sep).strip(os.sep)
 
         arg = ['ls', '--format=%ai|%aN', '--sync=now', '--color=never']
         data = self._command(arg).split('\n')
@@ -82,7 +82,8 @@ class LastpassCLI(CLI):
             if '|' in line:
                 uid, group = line.split('|', 1)
                 group = group.replace(self.sep, os.sep)
-                if not group.endswith(os.sep) and path in group:
+                if not group.endswith(os.sep) and (
+                        group == path or group.startswith(path + os.sep)):
                     uids.append(uid)
         return uids
 
