@@ -768,8 +768,8 @@ Feedback, contributors, pull requests are all very welcome. Please read the [`CO
 
 
 [github-link]: https://github.com/pass-extension/pass-import
-[workflow]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Fpass-extension%2Fpass-import%2Fbadge%3Fref%3Dmain&style=flat-square
-[action]: https://actions-badge.atrox.dev/pass-extension/pass-import/goto?ref=main
+[workflow]: https://img.shields.io/github/actions/workflow/status/pass-extension/pass-import/main.yml?branch=main&style=flat-square
+[action]: https://github.com/pass-extension/pass-import/actions/workflows/main.yml
 [gitlab]: https://gitlab.com/pass-extension/pass-import/badges/main/pipeline.svg?style=flat-square
 [gitlab-link]: https://gitlab.com/pass-extension/pass-import/pipelines
 [coverage]: https://gitlab.com/pass-extension/pass-import/badges/main/coverage.svg?style=flat-square
