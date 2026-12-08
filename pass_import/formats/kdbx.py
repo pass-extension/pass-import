@@ -212,9 +212,14 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
         if not PYKEEPASS:
             raise ImportError(name='pykeepass')
 
+        # An empty password means the database is not protected by a
+        # password (e.g. only by a keyfile). PyKeePass expects None in
+        # that case: an empty string is hashed as an actual password
+        # and the credentials check fails.
+        password = getpassword(self.prefix)
         try:
             self.keepass = PyKeePass(self.prefix,
-                                     password=getpassword(self.prefix),
+                                     password=password if password else None,
                                      keyfile=self.keyfile)
         except (CredentialsError, PayloadChecksumError,
                 HeaderChecksumError) as error:  # pragma: no cover
