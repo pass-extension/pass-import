@@ -134,6 +134,25 @@ class TestParse(tests.Test):
                           keep=['title', 'password', 'login', 'url',
                                 'comments', 'group', 'otpauth'])
 
+    @patch("getpass.getpass")
+    def test_import_keepass_keyfile_only(self, pw):
+        """Testing: parse method for Keepass Kdbx with a keyfile only.
+
+        The database is protected by a keyfile and has no master
+        password: an empty password at the prompt must not be treated
+        as an actual password.
+        """
+        prefix = os.path.join(tests.db, 'keepass-keyonly.kdbx')
+        keyfile = os.path.join(tests.db, 'keepass-keyonly.key')
+        pw.return_value = ''
+        with tests.cls('Keepass', prefix, key=keyfile) as importer:
+            importer.parse()
+            data = importer.data
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]['title'], 'keyonly')
+        self.assertEqual(data[0]['login'], 'alice')
+        self.assertEqual(data[0]['password'], 'secret')
+
     def test_import_keepass_other(self):
         """Testing: parse method for Keepass with special cases."""
         prefix = os.path.join(tests.db, 'keepass-other.xml')
