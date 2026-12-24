@@ -130,6 +130,22 @@ class TestExportKeepassInsert(tests.Test):
             with self.assertRaises(PMError):
                 keepass.insert({'path': 'Test/test', 'password': 'b'})
 
+    @patch("getpass.getpass")
+    def test_keepass_insert_groups(self, pw):
+        """Testing: keepass insert in nested groups and same name groups."""
+        pw.return_value = self.masterpassword
+        self._init_keepass()
+        paths = ['Home/Email/a', 'Email/b', 'Work/Clients/Acme/c',
+                 'Work/Clients/Beta/d']
+        with Keepass(self.prefix) as keepass:
+            for path in paths:
+                keepass.insert({'path': path})
+            entries = [entry.path for entry in keepass.keepass.entries]
+            groups = [group.path for group in keepass.keepass.groups]
+        self.assertEqual(sorted(entries),
+                         sorted(path.split('/') for path in paths))
+        self.assertEqual(groups.count(['Work', 'Clients']), 1)
+
 
 @tests.skipIfNoModule('pykeepass')
 class TestImportKeepassReference(tests.Test):

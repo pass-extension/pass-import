@@ -162,20 +162,17 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
         title = os.path.basename(path)
         group = os.path.dirname(path)
 
-        root_group = self.keepass.root_group
-        kpgroup = self.keepass.find_groups(
-            path=os.path.split(group)) if group else root_group
-        if not kpgroup:
-            for grp in os.path.split(group):
-                # os.path.split creates an empty segment when there is nothing
-                # to split, just ignore it
-                if grp == '':
-                    continue
-                kpgroup = self.keepass.find_groups(
-                    group=root_group, name=grp, first=True)
-                if not kpgroup:
-                    kpgroup = self.keepass.add_group(root_group, grp)
-                root_group = kpgroup
+        kpgroup = self.keepass.root_group
+        # On Windows the root of the option --path can have a '/'
+        group = group.replace(os.altsep or os.sep, os.sep)
+        for name in filter(None, group.split(os.sep)):
+            # Only look at direct subgroups: a group with the same name can
+            # exist elsewhere in the database.
+            subgroup = self.keepass.find_groups(
+                group=kpgroup, name=name, recursive=False, first=True)
+            if subgroup is None:
+                subgroup = self.keepass.add_group(kpgroup, name)
+            kpgroup = subgroup
 
         if not self.force:
             pkentry = self.keepass.find_entries(title=title, group=kpgroup,
