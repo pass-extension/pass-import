@@ -102,6 +102,19 @@ class TestParseCornerCases(tests.Test):
         data = self._parse('BitwardenJSON', content)
         self.assertEqual(data[0]['url'], '')
 
+    def test_bitwarden_custom_field_without_value(self):
+        """Testing: Bitwarden linked field and item without custom fields."""
+        content = (
+            '{"encrypted": false, "folders": [], "items": [{"id": "1",'
+            '"type": 1, "name": "a", "favorite": false, "fields": ['
+            '{"type": 3, "name": "linked", "linkedId": 100},'
+            '{"type": 0, "name": "pin", "value": "1234"}]},'
+            '{"id": "2", "type": 1, "name": "b", "favorite": false,'
+            '"fields": null}]}')
+        data = self._parse('BitwardenJSON', content)
+        self.assertEqual(data, [{'group': '', 'title': 'a', 'pin': '1234'},
+                                {'group': '', 'title': 'b'}])
+
     def test_html_not_html(self):
         """Testing: HTML detecter with a non HTML XML file."""
         pm = tests.managers.get('ClipperzHTML')

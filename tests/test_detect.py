@@ -90,6 +90,21 @@ class TestDetect(tests.Test):
         pm = detect.format(plain)
         self.assertEqual(pm.__name__, 'LastpassCSV')
 
+    def test_format_bitwarden_without_folder(self):
+        """Testing: format of a Bitwarden export with an item in no folder."""
+        plain = (
+            '{"encrypted": false, "folders": [{"id": "f", "name": "Work"}],'
+            '"items": [{"id": "1", "folderId": "f", "type": 1, "name": "a",'
+            '"favorite": false, "collectionIds": null}, {"id": "2",'
+            '"type": 1, "name": "b", "favorite": false,'
+            '"collectionIds": null}]}')
+        settings = {'decrypted': True}
+        for name in ['bitwarden', '']:
+            with self.subTest(name):
+                detect = pass_import.auto.AutoDetect(name, settings=settings)
+                pm = detect.format(plain) if name else detect.manager(plain)
+                self.assertEqual(pm.__name__, 'BitwardenJSON')
+
     def test_manager_stream(self):
         """Testing: manager of decrypted plain data."""
         with open(tests.db + 'lastpass.csv') as file:

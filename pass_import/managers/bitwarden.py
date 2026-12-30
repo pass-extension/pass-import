@@ -73,7 +73,6 @@ class BitwardenJSON(JSON):
         }],
         'items': [{
             'id': str,
-            'folderId': str,
             'type': int,
             'name': str,
             'favorite': bool,
@@ -137,9 +136,9 @@ class BitwardenJSON(JSON):
 
     @staticmethod
     def _parse_custom_fields(destination_entry, custom_fields):
-        for field in custom_fields:
+        for field in custom_fields or []:
             name = field.get('name', '')
-            value = field['value']
+            value = field.get('value')
             if name in destination_entry:
                 name = f'{name}_'
             if value:
